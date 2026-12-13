@@ -15,7 +15,11 @@ WORKDIR /app
 COPY requirements.txt .
 
 # 安装Python依赖
-RUN pip install --no-cache-dir -r requirements.txt
+# 清华 PyPI 镜像：国内服务器上拉取 torch / nvidia-* 依赖提速约 8 倍
+# （实测 pypi.org 396KB/s vs tuna 3332KB/s）。如需换源只改这一行。
+RUN pip install --no-cache-dir \
+    -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    -r requirements.txt
 
 # 第二阶段：运行阶段
 FROM python:3.10-slim
