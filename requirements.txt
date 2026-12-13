@@ -1,5 +1,8 @@
 modelscope==1.13.0
 datasets==2.14.5
+# datasets 只声明 pyarrow>=8.0.0，无上限；pyarrow 21+ 废弃、24+ 移除了 PyExtensionType，
+# 导致 datasets/features 导入即崩、容器无限重启。固定到上游已验证可用的 20.0.0。
+pyarrow==20.0.0
 numpy==1.23.5
 packaging==21.3
 addict==2.4.0
